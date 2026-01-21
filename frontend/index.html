@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Creator Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h1>VideoForge AI</h1>
+            </div>
+            <div class="status-indicator">
+                <i class="fa-solid fa-server"></i>
+                <span id="api-status">Connecting...</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Controls Section -->
+            <section class="controls glass-panel">
+                <div class="input-group full-width">
+                    <label>Workspace Path</label>
+                    <div class="path-input-wrapper">
+                        <input type="text" id="folder-path" placeholder="D:\Workspace\Video" value="d:\Workspace\Video">
+                        <button id="browse-btn" class="secondary-btn">
+                            <i class="fa-solid fa-folder-open"></i> Choose Folder
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- General Settings -->
+                    <div class="settings-section">
+                        <div class="settings-section-title">
+                            <i class="fa-solid fa-gear"></i> General Settings
+                        </div>
+                        <div class="input-group">
+                            <label>Target Resolution</label>
+                            <select id="resolution">
+                                <option value="720p">HD 720p</option>
+                                <option value="1080p" selected>FHD 1080p</option>
+                                <option value="1440p">2K 1440p</option>
+                                <option value="4k">4K Ultra HD</option>
+                            </select>
+                        </div>
+                        <div class="input-group toggle-group">
+                            <label>GPU Acceleration</label>
+                            <div class="toggle-switch-row">
+                                <label class="switch-wrapper">
+                                    <input type="checkbox" id="gpu-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span>NVENC (Fast)</span>
+                            </div>
+                        </div>
+                        <div class="input-group toggle-group">
+                            <label>Overwrite Assets</label>
+                            <div class="toggle-switch-row">
+                                <label class="switch-wrapper">
+                                    <input type="checkbox" id="overwrite-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="input-group toggle-group">
+                            <label>Cleanup After</label>
+                            <div class="toggle-switch-row">
+                                <label class="switch-wrapper">
+                                    <input type="checkbox" id="cleanup-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Voice Settings -->
+                    <div class="settings-section">
+                        <div class="settings-section-title">
+                            <i class="fa-solid fa-microphone"></i> Voice & Subtitles
+                        </div>
+                        <div class="input-group">
+                            <label>Voice Region</label>
+                            <select id="voice-region">
+                                <option value="">Loading Regions...</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>TTS Model</label>
+                            <select id="voice-model">
+                                <option value="">Select Region First</option>
+                            </select>
+                        </div>
+                        <div class="input-group toggle-group">
+                            <label>Add Subtitles</label>
+                            <div class="toggle-switch-row">
+                                <label class="switch-wrapper">
+                                    <input type="checkbox" id="subtitle-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="input-group toggle-group">
+                            <label>Word Highlight</label>
+                            <div class="toggle-switch-row">
+                                <label class="switch-wrapper">
+                                    <input type="checkbox" id="highlight-toggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Settings -->
+                    <div class="settings-section">
+                        <div class="settings-section-title">
+                            <i class="fa-solid fa-image"></i> Visual Assets
+                        </div>
+                        <div class="input-group">
+                            <label>Image Display Mode</label>
+                            <select id="image-mode">
+                                <option value="loop">Loop (Fixed Duration)</option>
+                                <option value="full">Full Duration (Auto-adjust)</option>
+                            </select>
+                        </div>
+                        <div class="input-group" id="image-duration-group">
+                            <label>Image Duration (sec)</label>
+                            <input type="number" id="image-duration" min="1" max="30" value="5">
+                            <small style="color: var(--text-muted); font-size: 0.8rem;">Duration per image in loop
+                                mode</small>
+                        </div>
+                        <div class="input-group toggle-group">
+                            <label>Add Disclaimer</label>
+                            <div class="toggle-switch-row">
+                                <label class="switch-wrapper">
+                                    <input type="checkbox" id="disclaimer-toggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div id="disclaimer-settings" class="settings-section hidden-field">
+                            <div class="input-group">
+                                <label>Disclaimer Duration (sec)</label>
+                                <input type="number" id="disclaimer-duration" min="1" max="10" value="3">
+                            </div>
+                            <div class="input-group">
+                                <label>Disclaimer Image</label>
+                                <input type="file" id="disclaimer-file" accept="image/png,image/jpeg,image/jpg">
+                                <small style="color: var(--text-muted); font-size: 0.8rem;">Upload disclaimer image for
+                                    selected folder</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results glass-panel">
+                <div class="results-header">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <h2>Available Projects</h2>
+                        <span class="badge" id="project-count">0 Found</span>
+                        <span id="batch-timer" class="badge hidden-field"
+                            style="color: var(--primary); border-color: var(--primary);">
+                            <i class="fa-solid fa-clock"></i> Total: <span id="total-elapsed">0:00</span>
+                        </span>
+                    </div>
+                    <button id="create-all-btn" class="primary-btn"
+                        style="padding: 6px 12px; font-size: 0.9rem; margin-left: 10px;">
+                        <i class="fa-solid fa-list-check"></i> Create All
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table id="projects-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;"><input type="checkbox" id="select-all-projects"></th>
+                                <th class="sortable-header" onclick="sortTable('name')">
+                                    Folder Name <i class="fa-solid fa-sort sort-icon"></i>
+                                </th>
+                                <th>Assets Check</th>
+                                <th class="sortable-header" onclick="sortTable('status')">
+                                    Status <i class="fa-solid fa-sort sort-icon"></i>
+                                </th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects-list">
+                            <!-- Items will be injected here -->
+                            <tr class="empty-state">
+                                <td colspan="4">No folders scanned yet. Enter a path above.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Log Console -->
+            <section class="logs glass-panel">
+                <div class="results-header">
+                    <h2>Log Console</h2>
+                    <button id="clear-logs" class="secondary-btn"
+                        style="font-size: 0.8rem; padding: 4px 8px;">Clear</button>
+                </div>
+                <div id="log-container" class="log-window">
+                    <div class="log-entry system">System Ready.</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Overlays/Modals -->
+        <!-- Progress is now inline -->
+
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>

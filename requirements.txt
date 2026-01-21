@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+edge-tts
+aiofiles
+python-multipart
+websockets
+openai-whisper
+faster-whisper
